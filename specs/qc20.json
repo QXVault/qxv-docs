@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://qxv.network/specs/qc20.json",
+  "title": "QC-20 Token Standard",
+  "description": "QXV token standard with PQC signatures. Replaces ERC-20.",
+  "type": "object",
+  "properties": {
+    "name": { "type": "string" },
+    "symbol": { "type": "string" },
+    "decimals": { "type": "integer", "const": 18 },
+    "totalSupply": { "type": "string", "pattern": "^[0-9]+$" },
+    "balanceOf": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "pattern": "^[0-9]+$" }
+    },
+    "usedSignatures": {
+      "type": "object",
+      "additionalProperties": { "type": "boolean" },
+      "description": "Anti-replay: each PQC signature hash used at most once"
+    }
+  },
+  "methods": {
+    "transfer": {
+      "inputs": [
+        { "name": "to", "type": "address" },
+        { "name": "value", "type": "uint256" },
+        { "name": "pqcSig", "type": "bytes" }
+      ],
+      "returns": { "type": "bool" },
+      "events": ["Transfer"]
+    }
+  },
+  "events": {
+    "Transfer": {
+      "inputs": [
+        { "name": "from", "type": "address", "indexed": true },
+        { "name": "to", "type": "address", "indexed": true },
+        { "name": "value", "type": "uint256" },
+        { "name": "pqcSigHash", "type": "bytes32" }
+      ]
+    }
+  }
+}

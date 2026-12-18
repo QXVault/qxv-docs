@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://qxv.network/specs/fiat/partner-webhook.json",
+  "title": "QXV Partner Webhook",
+  "description": "Unified webhook schema from all fiat partners (MoonPay, Transak, Ramp, Wirex, Solaris, Marqeta, Railsr) to QXV Fiat Gateway. Every webhook must be HMAC-SHA256 signed and idempotent.",
+  "type": "object",
+  "required": ["event_id", "event_type", "partner", "timestamp", "signature", "payload"],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "description": "Unique event ID. Used for idempotency (processed_events table)."
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "nfc.authorization",
+        "onramp.completed",
+        "onramp.failed",
+        "offramp.completed",
+        "offramp.failed",
+        "kyc.updated",
+        "card.issued",
+        "card.frozen"
+      ]
+    },
+    "partner": {
+      "type": "string",
+      "enum": ["moonpay", "transak", "ramp", "wirex", "solaris", "marqeta", "railsr"]
+    },
+    "timestamp": {
+      "type": "integer",
+      "description": "Unix timestamp. Must be within 300 seconds of now."
+    },
+    "signature": {
+      "type": "string",
+      "description": "HMAC-SHA256(partner_secret, event_id || event_type || timestamp || payload_hash)"
+    },
+    "payload": {
+      "type": "object",
+      "description": "Event-specific payload (see sub-schemas)"
+    }
+  },
+  "security": {
+    "signature_algorithm": "HMAC-SHA256",
+    "timestamp_window_seconds": 300,
+    "idempotency": "processed_events(event_id) — duplicates return 200 OK with cached response",
+    "replay_protection": "event_id unique + timestamp window",
+    "secret_storage": "HashiCorp Vault (prod) / GitHub Secrets (dev)"
+  },
+  "idempotency_table": {
+    "table": "processed_events",
+    "columns": ["event_id", "event_type", "partner", "processed_at", "response_json"]
+  },
+  "retry_policy": {
+    "partner_retries": "exponential backoff, up to 5 attempts",
+    "qxv_response_on_duplicate": "200 OK with original response"
+  }
+}

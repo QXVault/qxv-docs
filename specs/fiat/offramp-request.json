@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://qxv.network/specs/fiat/offramp-request.json",
+  "title": "QXV Off-ramp Request",
+  "description": "Request to sell QXV and receive fiat on a card or bank account. Uses escrow + L2 biometric + L3 screen confirmation.",
+  "type": "object",
+  "required": ["request_id", "user_name", "partner", "qxv_amount", "currency", "destination_type", "destination_token", "biometric_attestation"],
+  "properties": {
+    "request_id": { "type": "string" },
+    "user_name": { "type": "string", "pattern": "^@[a-z0-9_]+$" },
+    "partner": { "type": "string", "enum": ["moonpay", "transak", "ramp", "wirex"] },
+    "qxv_amount": { "type": "string", "pattern": "^[0-9]+$" },
+    "amount_fiat": { "type": ["string", "null"], "description": "Net after fees" },
+    "currency": { "type": "string", "enum": ["USD", "EUR", "RUB", "KZT", "AED", "GBP"] },
+    "destination_type": { "type": "string", "enum": ["card", "bank_account"] },
+    "destination_token": { "type": "string", "description": "Tokenized card or account ref" },
+    "status": { "type": "string", "enum": ["pending", "processing", "completed", "failed", "refunded"] },
+    "fee": { "type": "string", "description": "Partner fee + 0.5% QXV" },
+    "qxv_tx_hash": { "type": ["string", "null"] },
+    "payout_ref": { "type": ["string", "null"] },
+    "biometric_attestation": {
+      "type": "object",
+      "description": "L2 biometric + L3 screen confirmation required",
+      "required": ["device_id", "nonce", "timestamp", "hmac"],
+      "properties": {
+        "device_id": { "type": "string" },
+        "nonce": { "type": "string" },
+        "timestamp": { "type": "integer" },
+        "hmac": { "type": "string" }
+      }
+    }
+  },
+  "flow": [
+    "1. KYC L3 required",
+    "2. limits check",
+    "3. rate oracle",
+    "4. fee = partner fee + 0.5% QXV",
+    "5. L2 biometric + L3 screen confirmation",
+    "6. QXV moved to escrow (OfframpEscrow contract)",
+    "7. POST /offramp to partner",
+    "8. partner pays fiat to card/bank",
+    "9. webhook payout.completed -> escrow.complete",
+    "10. webhook payout.failed -> escrow.refund"
+  ],
+  "limits": {
+    "min_usd": 10,
+    "max_per_tx_usd_l3": 10000,
+    "daily_l3_usd": 25000
+  }
+}

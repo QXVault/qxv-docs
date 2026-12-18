@@ -1,0 +1,121 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://qxv.network/specs/transaction.json",
+  "title": "QXV Transaction",
+  "description": "QXV transaction format v2. 19 fields, crypto-agile, commit-to-future, policy-aware.",
+  "type": "object",
+  "required": [
+    "version", "from", "to", "amount", "token", "nonce", "timestamp",
+    "sig_scheme", "stark_proof"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 2,
+      "description": "Transaction format version"
+    },
+    "from": {
+      "oneOf": [
+        { "type": "string", "pattern": "^@[a-z0-9_]+$" },
+        { "type": "string", "pattern": "^0x[a-fA-F0-9]{64}$" }
+      ],
+      "description": "@name or hex address"
+    },
+    "to": {
+      "oneOf": [
+        { "type": "string", "pattern": "^@[a-z0-9_]+$" },
+        { "type": "string", "pattern": "^0x[a-fA-F0-9]{64}$" }
+      ],
+      "description": "@name or hex address"
+    },
+    "amount": {
+      "type": "string",
+      "pattern": "^[0-9]+$",
+      "description": "Amount in attoQXV (u128 as decimal string)"
+    },
+    "token": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "type": "string", "enum": ["QXV", "wQXV", "QC20"] },
+        "id": { "type": "string" }
+      }
+    },
+    "nonce": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Replay protection (monotonic per sender)"
+    },
+    "timestamp": {
+      "type": "integer",
+      "description": "Unix timestamp (seconds)"
+    },
+    "sig_scheme": {
+      "type": "string",
+      "enum": ["Classic", "PQC", "Hybrid"],
+      "description": "Signature scheme: Classic (Ed25519), PQC (ML-DSA/Falcon), Hybrid (both)"
+    },
+    "pqc_sig": {
+      "type": "string",
+      "description": "Hex-encoded PQC signature (ML-DSA-65 or Falcon-512)"
+    },
+    "classic_sig": {
+      "type": "string",
+      "description": "Hex-encoded Ed25519 signature (Classic or Hybrid)"
+    },
+    "commitment": {
+      "type": "string",
+      "pattern": "^0x[a-fA-F0-9]{64}$",
+      "description": "C = H(pubkey || policy_hash || expiry || nonce)"
+    },
+    "merkle_path": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^0x[a-fA-F0-9]{64}$" },
+      "description": "Merkle path to @name root"
+    },
+    "reveal_epoch": {
+      "type": "integer",
+      "description": "Epoch until which the commitment may be revealed"
+    },
+    "policy_hash": {
+      "type": "string",
+      "pattern": "^0x[a-fA-F0-9]{64}$",
+      "description": "H(policy) for AI agent transactions"
+    },
+    "policy_quorum_signatures": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Signatures from policy-service quorum"
+    },
+    "policy_min_threshold": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Minimum number of valid quorum signatures (e.g. 3 of 5)"
+    },
+    "agent_id": {
+      "type": "string",
+      "pattern": "^0x[a-fA-F0-9]{64}$",
+      "description": "AI agent ID in registry"
+    },
+    "memo": {
+      "type": "string",
+      "description": "Optional encrypted note"
+    },
+    "stark_proof": {
+      "type": "string",
+      "description": "Hex-encoded STARK proof for the entire transaction"
+    },
+    "biometric_attestation": {
+      "type": "object",
+      "description": "HMAC-SHA256 from Secure Enclave / StrongBox / TPM (for tx above threshold)",
+      "required": ["device_id", "nonce", "timestamp", "hmac"],
+      "properties": {
+        "device_id": { "type": "string", "pattern": "^0x[a-fA-F0-9]{64}$" },
+        "nonce": { "type": "string", "pattern": "^0x[a-fA-F0-9]{64}$" },
+        "timestamp": { "type": "integer" },
+        "hmac": { "type": "string", "pattern": "^0x[a-fA-F0-9]{64}$" }
+      }
+    }
+  },
+  "additionalProperties": false
+}

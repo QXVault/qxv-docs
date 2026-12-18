@@ -1,0 +1,78 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://qxv.network/specs/qc721.json",
+  "title": "QC-721 NFT Standard",
+  "description": "QXV NFT standard with STARK provenance and royalties. Replaces ERC-721.",
+  "type": "object",
+  "properties": {
+    "name": { "type": "string" },
+    "symbol": { "type": "string" },
+    "ownerOf": {
+      "type": "object",
+      "additionalProperties": { "type": "address" }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["starkProof", "timestamp", "actor"],
+          "properties": {
+            "starkProof": { "type": "bytes32" },
+            "timestamp": { "type": "integer" },
+            "actor": { "type": "address" }
+          }
+        }
+      },
+      "description": "Per-token provenance history anchored by STARK proofs"
+    },
+    "royaltyBps": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0, "maximum": 10000 },
+      "description": "Royalty in basis points (500-1000 = 5-10%)"
+    }
+  },
+  "methods": {
+    "mint": {
+      "inputs": [
+        { "name": "tokenId", "type": "uint256" },
+        { "name": "starkProof", "type": "bytes32" }
+      ],
+      "events": ["Minted"]
+    },
+    "transfer": {
+      "inputs": [
+        { "name": "tokenId", "type": "uint256" },
+        { "name": "to", "type": "address" },
+        { "name": "starkProof", "type": "bytes32" }
+      ],
+      "payable": true,
+      "events": ["Transferred", "RoyaltyPaid"]
+    }
+  },
+  "events": {
+    "Minted": {
+      "inputs": [
+        { "name": "tokenId", "type": "uint256", "indexed": true },
+        { "name": "creator", "type": "address", "indexed": true },
+        { "name": "starkProof", "type": "bytes32" }
+      ]
+    },
+    "Transferred": {
+      "inputs": [
+        { "name": "tokenId", "type": "uint256", "indexed": true },
+        { "name": "from", "type": "address", "indexed": true },
+        { "name": "to", "type": "address", "indexed": true },
+        { "name": "starkProof", "type": "bytes32" }
+      ]
+    },
+    "RoyaltyPaid": {
+      "inputs": [
+        { "name": "tokenId", "type": "uint256", "indexed": true },
+        { "name": "creator", "type": "address", "indexed": true },
+        { "name": "amount", "type": "uint256" }
+      ]
+    }
+  }
+}

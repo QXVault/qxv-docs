@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://qxv.network/specs/fiat/onramp-session.json",
+  "title": "QXV On-ramp Session",
+  "description": "Session created by QXV Fiat Gateway with a partner (MoonPay / Transak / Ramp) to buy QXV with fiat card.",
+  "type": "object",
+  "required": ["session_id", "user_name", "partner", "amount_fiat", "currency", "status", "partner_url"],
+  "properties": {
+    "session_id": { "type": "string" },
+    "user_name": { "type": "string", "pattern": "^@[a-z0-9_]+$" },
+    "partner": { "type": "string", "enum": ["moonpay", "transak", "ramp", "banxa"] },
+    "amount_fiat": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]{1,2})?$" },
+    "currency": { "type": "string", "enum": ["USD", "EUR", "GBP", "AED", "KZT"] },
+    "qxv_amount": { "type": ["string", "null"], "description": "Set on completion" },
+    "status": { "type": "string", "enum": ["pending", "completed", "failed"] },
+    "partner_url": { "type": "string", "description": "URL to open in WebView" },
+    "qxv_tx_hash": { "type": ["string", "null"] },
+    "created_at": { "type": "integer" },
+    "completed_at": { "type": ["integer", "null"] }
+  },
+  "flow": [
+    "1. user selects Buy QXV",
+    "2. POST /onramp/session",
+    "3. partner returns session_id + url",
+    "4. WebView opened",
+    "5. user enters card, 3D Secure",
+    "6. partner converts fiat -> QXV",
+    "7. webhook session.completed",
+    "8. gateway credits QXV to @name"
+  ],
+  "fee_qxv_percent": 0.5
+}

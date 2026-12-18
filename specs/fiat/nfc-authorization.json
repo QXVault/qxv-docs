@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://qxv.network/specs/fiat/nfc-authorization.json",
+  "title": "QXV NFC Authorization Webhook",
+  "description": "Webhook from BIN sponsor (Wirex / Solaris / Marqeta) to QXV Fiat Gateway on every NFC/contactless payment. Must be answered within 2 seconds.",
+  "type": "object",
+  "required": ["transaction_id", "card_token", "merchant", "amount_fiat", "currency", "timestamp", "signature"],
+  "properties": {
+    "transaction_id": { "type": "string", "description": "Idempotency key from partner" },
+    "card_token": { "type": "string", "description": "EMV token (never PAN)" },
+    "merchant": { "type": "string" },
+    "amount_fiat": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]{1,2})?$" },
+    "currency": { "type": "string", "enum": ["USD", "EUR", "RUB", "KZT", "AED", "GBP"] },
+    "timestamp": { "type": "integer" },
+    "signature": { "type": "string", "description": "HMAC-SHA256 from partner" }
+  },
+  "response": {
+    "required": ["status"],
+    "properties": {
+      "status": { "type": "string", "enum": ["approved", "declined", "challenge_3ds"] },
+      "reason": { "type": "string", "enum": ["KYC_REQUIRED", "LIMIT_EXCEEDED", "FRAUD_SUSPECTED", "INSUFFICIENT_FUNDS", "RATE_UNAVAILABLE"] },
+      "tx_hash": { "type": "string", "description": "QXV on-chain tx hash (if approved)" }
+    }
+  },
+  "checks_order": [
+    "1. verify_partner_signature (HMAC)",
+    "2. idempotency (transaction_id)",
+    "3. card_token -> user lookup",
+    "4. KYC level >= 2",
+    "5. daily/monthly limits",
+    "6. rate oracle (Chainlink/Pyth)",
+    "7. fraud ML score (<0.4 approve, 0.4-0.7 3DS, >0.7 decline)",
+    "8. QXV balance",
+    "9. spend QXV (on-chain or custodial)",
+    "10. record_fiat_tx on-chain",
+    "11. respond to partner"
+  ]
+}

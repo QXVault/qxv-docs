@@ -1,0 +1,75 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://qxv.network/specs/name-registry.json",
+  "title": "QXV @name Registry",
+  "description": "@name + phone + multichain addresses + Merkle leaf. One identity for all chains.",
+  "type": "object",
+  "required": ["name", "owner", "phone_hash", "merkle_leaf"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]{3,32}$",
+      "description": "Unique name without @ prefix"
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "^0x[a-fA-F0-9]{64}$",
+      "description": "Owner public key hash"
+    },
+    "phone_hash": {
+      "type": "string",
+      "pattern": "^0x[a-fA-F0-9]{64}$",
+      "description": "H(phone) — never raw phone number"
+    },
+    "addresses": {
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "description": "ChainId -> address mapping"
+    },
+    "merkle_leaf": {
+      "type": "string",
+      "pattern": "^0x[a-fA-F0-9]{64}$",
+      "description": "H(pubkey) — leaf in @name Merkle tree"
+    },
+    "registered_at": { "type": "integer" },
+    "expires_at": { "type": ["integer", "null"] }
+  },
+  "methods": {
+    "registerName": {
+      "inputs": [
+        { "name": "name", "type": "string" },
+        { "name": "phoneHash", "type": "bytes32" },
+        { "name": "merkleLeaf", "type": "bytes32" }
+      ],
+      "events": ["NameRegistered"]
+    },
+    "updateAddresses": {
+      "inputs": [
+        { "name": "name", "type": "string" },
+        { "name": "addresses", "type": "map" }
+      ]
+    },
+    "verifyPhone": {
+      "inputs": [
+        { "name": "name", "type": "string" },
+        { "name": "smsCode", "type": "string" }
+      ],
+      "events": ["PhoneVerified"]
+    }
+  },
+  "events": {
+    "NameRegistered": {
+      "inputs": [
+        { "name": "nameHash", "type": "bytes32", "indexed": true },
+        { "name": "owner", "type": "address", "indexed": true },
+        { "name": "merkleLeaf", "type": "bytes32" }
+      ]
+    },
+    "PhoneVerified": {
+      "inputs": [
+        { "name": "nameHash", "type": "bytes32", "indexed": true },
+        { "name": "phoneHash", "type": "bytes32" }
+      ]
+    }
+  }
+}

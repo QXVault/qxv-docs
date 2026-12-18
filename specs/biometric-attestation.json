@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://qxv.network/specs/biometric-attestation.json",
+  "title": "QXV Biometric Attestation",
+  "description": "HMAC-SHA256 produced by Secure Enclave / StrongBox / TPM after successful L2 biometric check. Proves physical presence without leaking biometrics.",
+  "type": "object",
+  "required": ["device_id", "nonce", "timestamp", "hmac"],
+  "properties": {
+    "device_id": {
+      "type": "string",
+      "pattern": "^0x[a-fA-F0-9]{64}$",
+      "description": "Device public key hash, registered to the user"
+    },
+    "nonce": {
+      "type": "string",
+      "pattern": "^0x[a-fA-F0-9]{64}$",
+      "description": "Single-use nonce (used_nonces)"
+    },
+    "timestamp": {
+      "type": "integer",
+      "description": "Unix timestamp. Must be within 300 seconds of tx.timestamp"
+    },
+    "hmac": {
+      "type": "string",
+      "pattern": "^0x[a-fA-F0-9]{64}$",
+      "description": "HMAC-SHA256(device_key, nonce || tx_hash || timestamp)"
+    }
+  },
+  "validation": {
+    "device_registered": true,
+    "nonce_unused": true,
+    "timestamp_window_seconds": 300,
+    "hmac_verified": true
+  },
+  "security_notes": [
+    "device_key never leaves Secure Enclave / StrongBox / TPM",
+    "biometric template never leaves device",
+    "replay prevented by single-use nonce",
+    "L3 screen confirmation still required for voice-initiated or large transactions"
+  ]
+}

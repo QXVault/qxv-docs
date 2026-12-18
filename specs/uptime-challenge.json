@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://qxv.network/specs/uptime-challenge.json",
+  "title": "QXV Proof-of-Uptime Challenge",
+  "description": "Random challenge issued by the network every 6 hours. Node responds with signature over nonce within 1 hour. Reward: 0.001 QXV. Missed 3 in a row -> 24h cooldown.",
+  "type": "object",
+  "required": ["challenge_id", "node_id", "nonce", "issued_at", "deadline"],
+  "properties": {
+    "challenge_id": { "type": "string", "pattern": "^0x[a-fA-F0-9]{64}$" },
+    "node_id": { "type": "string", "pattern": "^0x[a-fA-F0-9]{64}$" },
+    "nonce": { "type": "string", "pattern": "^0x[a-fA-F0-9]{64}$" },
+    "issued_at": { "type": "integer" },
+    "deadline": { "type": "integer", "description": "issued_at + 3600 (1 hour)" },
+    "responded": { "type": "boolean" }
+  },
+  "response": {
+    "required": ["challenge_id", "signature", "uptime_seconds"],
+    "properties": {
+      "challenge_id": { "type": "string" },
+      "signature": { "type": "string", "description": "PQC signature over nonce" },
+      "uptime_seconds": { "type": "integer" }
+    }
+  },
+  "economics": {
+    "reward_per_challenge_qxv": "0.001",
+    "challenges_per_day": 4,
+    "reward_per_day_qxv": "0.004",
+    "missed_threshold": 3,
+    "cooldown_hours": 24,
+    "min_uptime_percent": 95,
+    "max_version_lag_major": 2
+  }
+}
