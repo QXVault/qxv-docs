@@ -32,6 +32,7 @@
 - [x] qxv-chat (Rust axum + WebSocket) — 13 tests: /messages, /money, /ws
 - [x] qxv-exchange (Rust axum CEX) — 18 tests: users, kyc, balances, deposits, withdrawals, orders, orderbook
 - [x] qxv-p2p (Rust axum) — 17 tests: offers, trades, release/refund/dispute/resolve, reputation
+- [x] qxv-dex (Rust axum) — 21 tests: orderbook commit-reveal, AMM pools, swaps
 
 ### Formal (qxv-formal), CI 🟢
 - [x] assumptions.md (A1–A5)
@@ -112,3 +113,4 @@
 - Formal: 3 unsat (I4, I7, I8)
 - Total: ~315 tests + 3 formal proofs
 - CI: 7 repos green
+
