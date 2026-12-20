@@ -3,120 +3,92 @@
 ## ✅ Done (Stage 0–1)
 
 ### Contracts (qxv-contracts) — 225 tests
-- [x] QC20 (PQC signatures, escrow whitelist) — 20 tests
-- [x] QC721 (STARK provenance, royalty, CEI) — 8 tests
-- [x] wQXV (lock/mint/burn/release) — 12 tests
-- [x] Clin (mandatory audit) — 11 tests
-- [x] NameRegistry (@name, phone, Merkle) — 14 tests
-- [x] Commitments (I2: single reveal, reveal_epoch) — 24 tests
-- [x] PolicyRegistry (I4: policy_hash, threshold, 5 services) — 23 tests
-- [x] P2PEscrow (buyer/seller/arbiter, split) — 39 tests
-- [x] OfframpEscrow (complete/refund) — 27 tests
-- [x] DeployScript (deployCode, full wiring) — 25 tests
-- [x] AttackSim (22 attack simulations) — 22 tests
-- [x] Security: .gitignore, pre-commit hook (blocks secrets + PRIVATE KEY)
-- [x] README + CI
+- [x] QC20, QC721, wQXV, Clin, NameRegistry, Commitments, PolicyRegistry, P2PEscrow, OfframpEscrow
+- [x] DeployScript (deployCode, full wiring)
+- [x] AttackSim (22 attack simulations)
+- [x] Security: .gitignore, pre-commit hook (blocks secrets)
+- [x] README + CI (Foundry)
 
 ### SDK (qxv-sdk) — 14 tests, CI 🟢
-- [x] TS types (Transaction 19 fields, Identity, TokenRef, SigScheme)
-- [x] QxvClient (build/sign/confirmWithBiometric/send/getBalance)
-- [x] crypto (PqcSigner interface)
-- [x] biometric (BiometricProvider interface)
+- [x] TS types (Transaction 19 fields), QxvClient, crypto/biometric interfaces
 - [x] fiat module (NfcPayment, Onramp, Offramp)
-- [x] README + CI
 
-### Services (Rust + Python), CI 🟢 all
-- [x] qxv-qrng-oracle (FastAPI) — 7 tests: /health, /entropy (placeholder), /verify-vrf (501)
-- [x] qxv-policy-service (Rust axum) — 7 tests: /verify Ed25519 3/5 quorum + dedup fix
-- [x] qxv-fiat-gateway (Rust axum) — 14 tests: /nfc/webhook, /onramp/session, /offramp
-- [x] qxv-chat (Rust axum + WebSocket) — 13 tests: /messages, /money, /ws
-- [x] qxv-exchange (Rust axum CEX) — 18 tests: users, kyc, balances, deposits, withdrawals, orders, orderbook
-- [x] qxv-p2p (Rust axum) — 17 tests: offers, trades, release/refund/dispute/resolve, reputation
-- [x] qxv-dex (Rust axum) — 21 tests: orderbook commit-reveal, AMM pools, swaps
-- [x] qxv-bridge (Rust axum) — 16 tests: lock/mint/burn/release, reserves invariant, idempotency
+### Rust services — CI 🟢 all
+- [x] qxv-policy-service (7 tests) — Ed25519 3/5 quorum + dedup
+- [x] qxv-fiat-gateway (14 tests) — NFC webhook, onramp, offramp
+- [x] qxv-chat (13 tests) — messages, money-in-chat, WebSocket
+- [x] qxv-exchange (18 tests) — users, kyc, balances, deposits, withdrawals, orders, orderbook
+- [x] qxv-p2p (17 tests) — offers, trades, release/refund/dispute/resolve, reputation
+- [x] qxv-dex (21 tests) — orderbook commit-reveal, AMM pools, swaps
+- [x] qxv-bridge (16 tests) — lock/mint/burn/release, reserves invariant, idempotency
 
-### Formal (qxv-formal), CI 🟢
+### Python service — CI 🟢
+- [x] qxv-qrng-oracle (7 tests) — FastAPI: /health, /entropy (placeholder), /verify-vrf (501)
+
+### Frontend — CI 🟢 (Node gate)
+- [x] qxv-explorer Stage 0 — Next.js 16.5.3, landing page, 0 vulns, README, secure deps (overrides: postcss 8.5.28, sharp 0.35.5)
+
+### Formal — CI 🟢
 - [x] assumptions.md (A1–A5)
-- [x] TLA+: I1, I5, I6 (models written)
+- [x] TLA+: I1, I5, I6 (models)
 - [x] Coq: I2 (skeleton)
-- [x] Z3: I4, I7, I8 — **proven (unsat)**
-- [x] README + CI (Z3 on every PR)
+- [x] Z3: I4, I7, I8 — proven (unsat)
 
-### Docs (qxv-docs)
+### Docs
 - [x] 35 разделов (Части I–VI)
-- [x] 10 JSON specs (transaction, qc20, qc721, name-registry, biometric, uptime, fiat/*)
-- [x] README с навигацией
-- [x] overview.md
+- [x] 10 JSON specs
+- [x] CONFIGURATION.md (mainnet addresses, env vars per service, key hygiene, card handling)
+- [x] README с навигацией, overview.md
 
-## ⏳ Next (Stage 0–1 remaining)
+## ⏳ Next
 
-- [x] qxv-explorer (Next.js 16.5.3) — Stage 0: landing page + secure deps (0 vulns)
 - [ ] qxv-nft (Next.js) — NEXT
-
-### Rust services (same pattern)
-- [ ] qxv-dex (orderbook + AMM + MEV commit-reveal)
-- [ ] qxv-bridge (validity-proof STARK, relayer)
-
-### Frontend (Next.js)
-- [ ] qxv-nft (QC-721 marketplace)
-- [ ] qxv-explorer (blocks, txs, @name, NFT, live I1–I8)
-
-### Wallet
-- [ ] qxv-wallet (Tauri desktop + Flutter mobile — needs PC for Rust build)
-
-### Core (needs PC)
-- [ ] qxv-core (Substrate: BABE+GRANDPA, 8 паллет)
-- [ ] qxv-zkvm (RISC Zero: 6 схем)
-
-### Infra
-- [ ] qxv-infra (Terraform + Helm + monitoring)
+- [ ] qxv-explorer Stage 2 — RPC, /blocks, /tx, @name, NFT, formal (Vitest)
+- [ ] qxv-wallet (Tauri/Flutter) — needs PC
+- [ ] qxv-core + qxv-zkvm (Rust/Substrate/RISC Zero) — needs PC
+- [ ] qxv-infra (Terraform/Helm)
+- [ ] Mainnet: deploy, addresses, audit, bug bounty
 
 ## 🔑 Key decisions (don't lose)
 
-- **Qiskit Aer** — reference model ONLY, not entropy source. NTRU-VRF + commit-reveal for MVP.
-- **Falcon (FIPS 206)** — draft; ML-DSA (FIPS 204) is production. Mainnet gate on FIPS 206.
-- **Commit-to-future**: `C = H(pubkey || policy_hash || expiry || nonce)`. Single reveal enforced before signature check.
-- **`@мама`** — label in address book, NOT global registry.
-- **Voice = input, not authorization**. L2 (biometric) + L3 (screen) always.
-- **Dedup in policy-service**: each pubkey contributes ≤1 valid signature (prevents threshold bypass).
-- **`deployCode` cheatcode** in DeployScript — keeps under EIP-170 (24 KB).
-- **CEI pattern** in QC721.transfer — reentrancy safe.
-- **Partner networks** for fiat (MoonPay, Transak, Wirex, Solaris, Marqeta, Railsr, Sumsub, Chainalysis, Chainlink/Pyth).
-- **RU**: ФЗ-282, не обслуживаем резидентов до лицензии ЦБ; РФ — отдельный трек.
-- **Global git user** — `kikini-bot` (не трогать). **QXV repo local** — `get-crypto` / `diller31rus@gmail.com`.
-- **GitHub org**: QXVault. Owner: get-crypto.
-- **Pre-commit hook** в qxv-contracts — блокирует `PRIVATE KEY`, `mnemonic`, `seed phrase` (false-positive на README фиксили переформулировкой).
-- **`@мама`-as-label**: система не ищет `@мама` в глобальном реестре, это метка в адресной книге.
+- Qiskit Aer — reference model ONLY, not entropy source. NTRU-VRF + commit-reveal for MVP.
+- Falcon (FIPS 206) — draft; ML-DSA (FIPS 204) production. Mainnet gate on FIPS 206.
+- Commit-to-future: C = H(pubkey || policy_hash || expiry || nonce). Single reveal before signature check.
+- @мама — label in address book, NOT global registry.
+- Voice = input, not authorization. L2 + L3 always.
+- Dedup in policy-service: each pubkey ≤1 valid signature (prevents threshold bypass).
+- deployCode in DeployScript — under EIP-170 (24 KB).
+- CEI pattern in QC721.transfer — reentrancy safe.
+- Partner networks: MoonPay, Transak, Ramp, Wirex, Solaris, Marqeta, Railsr, Sumsub, Chainalysis, Chainlink/Pyth.
+- RU: ФЗ-282, не обслуживаем резидентов до лицензии ЦБ; РФ — отдельный трек.
+- Global git user — kikini-bot (не трогать). QXV repos local — get-crypto / diller31rus@gmail.com.
+- Pre-commit hook in qxv-contracts — blocks PRIVATE KEY/mnemonic/seed phrase.
+- npm: registry.npmmirror.com (fast in RU, no audit API). Official for audit: registry.npmjs.org.
+- Explorer: next 16.5.3, overrides postcss 8.5.28, sharp 0.35.5 — 0 vulns.
 
 ## 🧭 How to resume
 
-Начать новую сессию словами:
-> «Продолжаем QXV. Читай qxv-docs/STATUS.md. Дальше — [qxv-dex | qxv-nft | qxv-explorer | другое]»
+> «Продолжаем QXV. Читай qxv-docs/STATUS.md. Дальше — qxv-nft»
 
-Паттерн для Rust-сервисов (проверен 5 раз):
-1. `cargo init --name qxv-<name> --vcs none`
-2. `Cargo.toml` с `axum = "0.8"`, `tokio`, `serde`, `serde_json`, `hex`, `sha3`
-3. `src/lib.rs` — `app()` + хендлеры + in-memory state (`Arc<Mutex<...>>`, `#[derive(Clone, Default)]`)
-4. `src/main.rs` — `TcpListener::bind`
-5. `tests/api.rs` — `tower::ServiceExt::oneshot` + `http_body_util::BodyExt`
-6. `cargo test` → `cargo fmt --all` → `cargo clippy --all-targets -- -D warnings` → commit → push
-7. README + `.github/workflows/ci.yml` (fmt + clippy + test)
-8. Проверить CI в браузере
+Паттерн Rust-сервисов (проверен 7 раз):
+1. cargo init --name qxv-<name> --vcs none
+2. Cargo.toml: axum 0.8, tokio, serde, serde_json, hex, sha3
+3. src/lib.rs: app() + handlers + Arc<Mutex<State>> (#[derive(Clone, Default)])
+4. src/main.rs: TcpListener::bind
+5. tests/api.rs: tower::ServiceExt::oneshot + http_body_util::BodyExt
+6. cargo test → fmt → clippy → commit → push
+7. README + .github/workflows/ci.yml (fmt/clippy/test)
+8. Check CI in browser
 
-Паттерн для TS-сервисов/фронта (qxv-sdk):
-1. `package.json` + `tsconfig.json` + `vitest.config.ts`
-2. `src/` + `test/` (vitest)
-3. `npm run build` + `npm test`
-4. README + CI workflow (npm ci + build + test + audit)
+Паттерн Next.js (explorer, будет nft):
+- package.json с overrides для postcss/sharp (0 vulns)
+- npm install via npmmirror.com; audit via npmjs.org
+- src/app/page.tsx, layout.tsx
+- npm run build → commit → push
 
 ## 📊 Snapshot
-
 - Contracts: 225 tests
-- SDK: 14 tests
-- Services (5): 7 + 7 + 14 + 13 + 18 + 17 = 76 tests
+- Services (7 Rust + 1 Python + 1 TS): 7+14+13+18+17+21+16 = 106 service tests + 14 SDK
 - Formal: 3 unsat (I4, I7, I8)
-- Total: ~315 tests + 3 formal proofs
-- CI: 7 repos green
-
-
-
+- Total: ~345 tests + 3 formal proofs
+- CI: 19 repos
