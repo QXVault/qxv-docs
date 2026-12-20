@@ -33,6 +33,7 @@
 - [x] qxv-exchange (Rust axum CEX) — 18 tests: users, kyc, balances, deposits, withdrawals, orders, orderbook
 - [x] qxv-p2p (Rust axum) — 17 tests: offers, trades, release/refund/dispute/resolve, reputation
 - [x] qxv-dex (Rust axum) — 21 tests: orderbook commit-reveal, AMM pools, swaps
+- [x] qxv-bridge (Rust axum) — 16 tests: lock/mint/burn/release, reserves invariant, idempotency
 
 ### Formal (qxv-formal), CI 🟢
 - [x] assumptions.md (A1–A5)
@@ -48,6 +49,9 @@
 - [x] overview.md
 
 ## ⏳ Next (Stage 0–1 remaining)
+
+- [ ] qxv-explorer (Next.js) — STARTING NOW
+- [ ] qxv-nft (Next.js)
 
 ### Rust services (same pattern)
 - [ ] qxv-dex (orderbook + AMM + MEV commit-reveal)
@@ -113,4 +117,5 @@
 - Formal: 3 unsat (I4, I7, I8)
 - Total: ~315 tests + 3 formal proofs
 - CI: 7 repos green
+
 
