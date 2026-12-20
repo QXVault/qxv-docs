@@ -50,8 +50,8 @@
 
 ## ⏳ Next (Stage 0–1 remaining)
 
-- [ ] qxv-explorer (Next.js) — STARTING NOW
-- [ ] qxv-nft (Next.js)
+- [x] qxv-explorer (Next.js 16.5.3) — Stage 0: landing page + secure deps (0 vulns)
+- [ ] qxv-nft (Next.js) — NEXT
 
 ### Rust services (same pattern)
 - [ ] qxv-dex (orderbook + AMM + MEV commit-reveal)
@@ -117,5 +117,6 @@
 - Formal: 3 unsat (I4, I7, I8)
 - Total: ~315 tests + 3 formal proofs
 - CI: 7 repos green
+
 
 
