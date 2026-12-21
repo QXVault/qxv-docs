@@ -40,6 +40,8 @@
 - [x] 10 JSON specs
 - [x] CONFIGURATION.md (mainnet addresses, env vars per service, key hygiene, card handling)
 - [x] README с навигацией, overview.md
+- [x] PROJECT_SUMMARY.md — единый обзор (что работает, тесты, столпы, что дальше)
+- [x] .github/profile/README.md — обновлённая визитка организации (Stage 0 stats, 5 столпов, навигация)
 
 ## ⏳ Next
 
@@ -93,6 +95,7 @@
 - Formal: 3 unsat (I4, I7, I8)
 - Total: ~345 tests + 3 formal proofs
 - CI: 19 repos
+
 
 
 
