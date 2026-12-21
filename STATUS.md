@@ -27,6 +27,7 @@
 
 ### Frontend — CI 🟢 (Node gate)
 - [x] qxv-explorer Stage 0 — Next.js 16.5.3, landing page, 0 vulns, README, secure deps (overrides: postcss 8.5.28, sharp 0.35.5)
+- [x] qxv-nft Stage 0 — Next.js 16.5.3, marketplace mock, 0 vulns, README, secure deps
 
 ### Formal — CI 🟢
 - [x] assumptions.md (A1–A5)
@@ -42,7 +43,7 @@
 
 ## ⏳ Next
 
-- [ ] qxv-nft (Next.js) — NEXT
+- [ ] qxv-wallet (Tauri/Flutter) — NEXT (needs PC) OR qxv-explorer Stage 2 (RPC)
 - [ ] qxv-explorer Stage 2 — RPC, /blocks, /tx, @name, NFT, formal (Vitest)
 - [ ] qxv-wallet (Tauri/Flutter) — needs PC
 - [ ] qxv-core + qxv-zkvm (Rust/Substrate/RISC Zero) — needs PC
@@ -92,3 +93,4 @@
 - Formal: 3 unsat (I4, I7, I8)
 - Total: ~345 tests + 3 formal proofs
 - CI: 19 repos
+
