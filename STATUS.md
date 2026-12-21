@@ -47,7 +47,7 @@
 - [x] qxv-explorer Stage 0 complete — all pages (/, /blocks, /formal, /tx/[hash], /name/[name], /nft/[id]) mock; Stage 2 remaining: RPC, /blocks/[number], Vitest
 - [ ] qxv-wallet (Tauri/Flutter) — needs PC
 - [ ] qxv-core + qxv-zkvm (Rust/Substrate/RISC Zero) — needs PC
-- [ ] qxv-infra (Terraform/Helm)
+- [x] qxv-infra Stage 0 — Terraform Hetzner (15 nodes, firewall), CI; Helm — next
 - [ ] Mainnet: deploy, addresses, audit, bug bounty
 
 ## 🔑 Key decisions (don't lose)
@@ -93,6 +93,7 @@
 - Formal: 3 unsat (I4, I7, I8)
 - Total: ~345 tests + 3 formal proofs
 - CI: 19 repos
+
 
 
 
