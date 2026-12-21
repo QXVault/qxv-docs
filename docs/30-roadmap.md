@@ -142,3 +142,25 @@
 Mainnet не запускается с Falcon как единственной подписью до финализации FIPS 206 (конец 2026 — начало 2027).
 
 Если финализация задержится — Mainnet запускается с ML-DSA (production), Falcon — в тестовом/гибридном режиме.
+
+---
+
+## 📊 Статус реализации (2026-12-21)
+
+Stage 0 (Foundation) закрыт для всех модулей, доступных на ноутбуке:
+
+- ✅ **Contracts** — 9 контрактов, 225 тестов, AttackSim, DeployScript, CI (Foundry)
+- ✅ **SDK** — TS (client + fiat), 14 тестов, CI
+- ✅ **Rust services** — policy-service (7), fiat-gateway (14), chat (13), exchange (18), p2p (17), dex (21), bridge (16), CI 🟢
+- ✅ **Python service** — qrng-oracle (7), CI 🟢
+- ✅ **Formal** — assumptions A1–A5, TLA+ (I1/I5/I6), Coq (I2), Z3 (I4/I7/I8 — unsat), CI 🟢
+- ✅ **Frontend** — explorer Stage 0 (7 pages + RPC mock + Vitest 7), nft Stage 0 (marketplace mock), CI 🟢
+- ✅ **Infra** — Terraform (Hetzner 15 nodes), Helm charts (9), CI 🟢
+- ✅ **Docs** — 35 sections + 10 specs + CONFIGURATION.md + STATUS.md
+
+Осталось (требует ПК / Stage 1+):
+- ⏳ qxv-core (Substrate: BABE+GRANDPA, 8 паллет) — сборка 20+ мин, 16+ GB RAM
+- ⏳ qxv-zkvm (RISC Zero: 6 схем) — GPU желателен
+- ⏳ qxv-wallet (Tauri desktop + Flutter mobile) — Rust/Flutter SDK
+- ⏳ explorer Stage 2 — реальный RPC (нужен запущенный qxv-core)
+- ⏳ Mainnet — deploy, audit, bug bounty
