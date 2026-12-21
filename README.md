@@ -80,3 +80,8 @@
 ## Лицензия
 
 Будет добавлена на этапе testnet (MIT или Apache 2.0).
+
+## Project Summary
+
+См. [PROJECT_SUMMARY.md](PROJECT_SUMMARY.md) — единый обзор (что работает, тесты, столпы защиты, что дальше).
+
