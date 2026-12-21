@@ -108,3 +108,37 @@
 - Risks (ФЗ-282): [qxv-docs/docs/31-risks.md](31-risks.md)
 - Fiat: [qxv-docs/docs/26-fiat.md](26-fiat.md)
 - Formal: [qxv-formal](https://github.com/QXVault/qxv-formal)
+
+---
+
+## Инфраструктура (Terraform + Helm)
+
+### Terraform (Hetzner Cloud)
+
+`qxv-infra/terraform` — 15 нод (`cpx41`: 4 vCPU, 16 GB RAM, 500 GB SSD), locations `fsn1` / `nbg1` / `hel1`. Firewall: 22 (SSH), 30333 (P2P), 9944 (RPC), 8080–8087 (сервисы), 9090 (metrics).
+
+**Зеркало для РФ:** HashiCorp registry заблокирован с российских IP. Используем `terraform.rc` с зеркалом `https://terraform-mirror.yandexcloud.net/` (путь: `%APPDATA%\terraform.rc` на Windows / `~/.terraformrc` на Unix).
+
+### Helm charts (9)
+
+| Chart | Type | Port | Реплики |
+|-------|------|------|---------|
+| `qxv-node` | StatefulSet, PVC 500Gi | 30333, 9944 | 15 |
+| `qxv-policy-service` | Deployment | 8080 | 2 |
+| `qxv-qrng-oracle` | Deployment | 8081 | 2 |
+| `qxv-chat` | Deployment | 8082 | 2 |
+| `qxv-fiat-gateway` | Deployment | 8083 | 2 |
+| `qxv-exchange` | Deployment | 8084 | 2 |
+| `qxv-p2p` | Deployment | 8085 | 2 |
+| `qxv-dex` | Deployment | 8086 | 2 |
+| `qxv-bridge` | Deployment | 8087 | 2 |
+
+**Install:** `helm install <release> qxv-infra/helm/<chart> -f values.yaml`
+
+**CI:** `terraform fmt -check`, `terraform validate`, `helm lint` для всех чартов — в `.github/workflows/ci.yml` репозитория `qxv-infra`.
+
+### Переменные для деплоя (env)
+
+- `HCLOUD_TOKEN` — Hetzner API token (Vault)
+- `SSH_PUBLIC_KEY` — SSH-ключ деплоера
+- `ADMIN`, `BRIDGE`, `FEE_TREASURY`, `INITIAL_SUPPLY` — для `DeployScript` (см. выше)
