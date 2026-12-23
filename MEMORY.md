@@ -14,8 +14,8 @@ GitHub org: `QXVault` · owner: `get-crypto` · 19 репозиториев.
 ~~~
 QXVault/
 ├── .github/            # профиль организации (profile/README.md)
-├── qxv-core/           # Substrate-нода (ЖДЁТ ПК: 16+ GB RAM, сборка 20+ мин)
-├── qxv-zkvm/           # RISC Zero-схемы (ЖДЁТ ПК: GPU желателен)
+├── qxv-core/           # Substrate-нода (В РАЗРАБОТКЕ)
+├── qxv-zkvm/           # RISC Zero-схемы (В РАЗРАБОТКЕ)
 ├── qxv-contracts/      # 9 контрактов + 225 тестов + AttackSim + Deploy + Foundry CI
 ├── qxv-sdk/            # TS SDK (client + fiat) + 14 тестов + Node CI
 ├── qxv-qrng-oracle/    # FastAPI + 7 тестов + Python CI
@@ -26,7 +26,7 @@ QXVault/
 ├── qxv-p2p/            # Rust axum + 17 тестов + Rust CI
 ├── qxv-dex/            # Rust axum (orderbook+AMM+MEV) + 21 тест + Rust CI
 ├── qxv-bridge/         # Rust axum (lock/mint/burn/release) + 16 тестов + Rust CI
-├── qxv-wallet/         # Tauri/Flutter (ЖДЁТ ПК)
+├── qxv-wallet/         # Tauri/Flutter (В РАЗРАБОТКЕ)
 ├── qxv-nft/            # Next.js 16.5.3 marketplace mock + CI
 ├── qxv-explorer/       # Next.js 16.5.3 + 7 страниц + RPC mock + Vitest 7 + CI
 ├── qxv-infra/          # Terraform (Hetzner 15 нод) + 9 Helm + CI
@@ -148,13 +148,13 @@ policy-service (Ed25519 3/5 + dedup), fiat-gateway (NFC/onramp/offramp), chat (m
 5. commit → push
 6. CI: node-ci (npm ci → build → test → audit --omit=dev --audit-level=high)
 
-### Что осталось на ноутбуке (без ПК)
+### Что можно доделать сейчас
 - Helm-чарты для всех 9 сервисов (уже готовы 9 — node + 8 stateless)
 - explorer Stage 2 — реальный RPC (нужен запущенный qxv-core → ЖДЁТ ПК)
 - Дополнительные тесты / Vitest для nft
 - Аудит / проверки / CI-улучшения
 
-### Что требует ПК
+### Что в разработке
 - `qxv-core` — Substrate (BABE+GRANDPA, 8 паллет: pqc-verify, qrng-consensus, policy, name-registry, commitments, uptime-challenge, consensus-hardening, fiat-bridge)
 - `qxv-zkvm` — RISC Zero (6 схем: zkvm-pqc, zkvm-qrng, zkvm-policy, zkvm-commit-future, zkvm-attack-detection, zkvm-recursion)
 - `qxv-wallet` — Tauri desktop + Flutter mobile (smoldot light client)
@@ -165,3 +165,4 @@ policy-service (Ed25519 3/5 + dedup), fiat-gateway (NFC/onramp/offramp), chat (m
 - Владелец: `get-crypto` (email `diller31rus@gmail.com`)
 - Локальный путь: `C:\Users\КОЛЮНЯ\QXVault\` (19 папок + `_scripts` если есть)
 - Global git user `kikini-bot` — НЕ трогать (для других проектов)
+

@@ -33,7 +33,7 @@
 4. **Нераскрываемый секрет** — commit-to-future + Merkle + reveal_epoch (I2)
 5. **Проверяемая защита + атака-устойчивость** — формальные инварианты I1–I8, L1–L3, GRANDPA + чекпоинты
 
-## Что дальше (требует ПК)
+## Что дальше (в разработке)
 
 - `qxv-core` — Substrate-нода (BABE+GRANDPA, 8 паллет)
 - `qxv-zkvm` — RISC Zero-схемы (6 схем)
@@ -54,3 +54,4 @@
 
 - GitHub: https://github.com/QXVault
 - Организация: QXVault · owner: `get-crypto`
+
