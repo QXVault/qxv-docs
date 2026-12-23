@@ -71,7 +71,7 @@
 - **`qxv-qrng-oracle` `/entropy` — placeholder** (os.urandom). Qiskit Aer — reference model, не источник энтропии.
 - **`qxv-policy-service`:** in-memory store, нет PostgreSQL, нет `/rotate`, нет HSM для ключей сервисов.
 - **`qxv-explorer`:** mock-данные, RPC не подключён.
-- **`qxv-formal`:** доказаны только I4, I7, I8. I1, I2, I3, I5, I6 — модели, не доказательства.
+- **`qxv-formal`:** Z3 — I4, I7, I8 proven (unsat); Apalache — I1 bounded OK (length=3); Coq — I2 skeleton; TLA+ — I3, I5, I6 models pending.
 - **Внешний аудит не проводился.**
 - **Bug bounty не финансируется** на Stage 0.
 
@@ -91,3 +91,4 @@
 - [assumptions.md](https://github.com/QXVault/qxv-formal/blob/main/assumptions.md) — A1–A5
 - [docs/07-invariants.md](docs/07-invariants.md) — I1–I8
 - [docs/31-risks.md](docs/31-risks.md) — реестр рисков
+
