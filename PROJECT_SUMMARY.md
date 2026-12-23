@@ -1,75 +1,70 @@
-# QXV — Project Summary
+# QXV Project Summary
 
-Quantum X Vault — квантовая ИИ-криптовалюта со своей сетью, контрактами, биржами, кошельком, мессенджером, NFT, фиатным слоем и формальной верификацией.
+## Что такое QXV
 
-**Доказано математикой. Защищено физикой. Проверено формально.**
+**Quantum X Vault (QXV)** — квантово-защищённая криптовалютная экосистема с мультимонетным кошельком на 30+ сетей.
 
-## Что уже работает (Stage 0–1, 2026-12-24)
+### Ключевые фичи
 
-| Модуль | Что | Тесты | CI |
-| --- | --- | --- | --- |
-| **qxv-pqc** | ML-DSA-65 (FIPS 204) + Ed25519 hybrid, domain-separated tx payloads | 18 | 🟢 |
-| **qxv-keystore** | Argon2id (64 MiB) + XChaCha20Poly1305, AAD-bound KDF | 10 | 🟢 |
-| **qxv-cli** | create / address / sign / verify — self-verifiable envelopes | 6 | 🟢 |
-| **qxv-wallet** | Tauri 2, multi-account, seed export/import, 21 tabs, L3 confirm | 6 Rust + UI | 🟢 |
-| **qxv-contracts** | 9 contracts + DeployScript + AttackSim + Fuzz | 236 | Foundry 🟢 |
-| **qxv-sdk** | TypeScript SDK: QxvClient, crypto, biometric, fiat | 14 | 🟢 |
-| **qxv-policy-service** | Ed25519 3/5 quorum + dedup (I4) | 7 | 🟢 |
-| **qxv-fiat-gateway** | NFC webhook, onramp, offramp | 14 | 🟢 |
-| **qxv-chat** | Messages, money-in-chat, WebSocket | 13 | 🟢 |
-| **qxv-exchange** | CEX: users, kyc, balances, orders, orderbook | 18 | 🟢 |
-| **qxv-p2p** | Offers, trades, release/refund/dispute/resolve, reputation | 17 | 🟢 |
-| **qxv-dex** | Orderbook commit-reveal, AMM pools, swaps | 21 | 🟢 |
-| **qxv-bridge** | Lock/mint/burn/release, reserves invariant | 16 | 🟢 |
-| **qxv-qrng-oracle** | FastAPI: health, entropy (placeholder), verify-vrf | 7 | 🟢 |
-| **qxv-formal** | A1–A5; TLA+ (I1 bounded length=3; I5/I6 models); Coq (I2 skeleton); Z3 (I4/I7/I8 proven) | 3 unsat + 1 bounded | 🟢 |
-| **qxv-explorer** | Next.js 16.5.3: 7 pages + RPC mock + Vitest | 7 | 🟢 |
-| **qxv-nft** | Next.js 16.5.3: marketplace mock | — | 🟢 |
-| **qxv-infra** | Terraform (Hetzner 15 nodes) + 9 Helm charts | — | 🟢 |
+- **Квантовая защита**: ML-DSA-65 (FIPS 204) + Ed25519 (hybrid signatures)
+- **Мультимонетность**: BTC, ETH, SOL, TON, ADA, DOT + 25+ сетей
+- **Идентичность**: @name система (вместо адресов)
+- **Наследство**: капсулы времени, наследование кошельков
+- **Майнинг**: Proof-of-Time в приложении
+- **DEX/CEX/P2P**: децентрализованный обмен
+- **NFT**: маркетплейс
+- **Мессенджер**: встроенный чат
+- **Фиат**: партнёры + NFC-оплата
 
-**Итого:** 19 репозиториев, ~380 тестов, 3 proven (Z3) + 1 bounded (Apalache), 0 уязвимостей в npm-зависимостях.
+### Архитектура
+┌─────────────────────────────────────────┐
+│ qxv-wallet (Tauri 2, HTML/JS/Rust) │
+│ - Мнемоника (24 слова) │
+│ - Ключ (64 hex) │
+│ - Мультичейн (30+ сетей) │
+└─────────────────────────────────────────┘
+↓
+┌─────────────────────────────────────────┐
+│ qxv-core (Rust) │
+│ - qxv-pqc (ML-DSA-65, Ed25519) │
+│ - qxv-keystore (Argon2id + XChaCha20) │
+│ - qxv-bip39 (mnemonic encoding) │
+│ - qxv-cli (command-line) │
+└─────────────────────────────────────────┘
+↓
+┌─────────────────────────────────────────┐
+│ qxv-node (Substrate) │
+│ - BABE+GRANDPA consensus │
+│ - ML-DSA/Falcon signatures │
+│ - 7 pallets (pqc-verify, qrng, etc.) │
+└─────────────────────────────────────────┘
+↓
+┌─────────────────────────────────────────┐
+│ qxv-bridge (wrapped assets) │
+│ - wBTC, wETH, wSOL, wTON, etc. │
+│ - STARK proof-of-reserves │
+│ - Мультисиг 3/5 │
+└─────────────────────────────────────────┘
 
-## Пять столпов защиты
+## Статус
 
-1. **Квантовая броня** — PQC (ML-DSA production, Falcon draft/гибрид) + zk-STARK
-2. **Квантовая честность** — NTRU-VRF + commit-reveal (Qiskit Aer — reference, не энтропия)
-3. **Квантовая автономия** — двухслойная политика ИИ-агентов (I4)
-4. **Нераскрываемый секрет** — commit-to-future + Merkle + reveal_epoch (I2)
-5. **Проверяемая защита + атака-устойчивость** — формальные инварианты I1–I8, L1–L3, GRANDPA + чекпоинты
+**Stage 0**: Core Infrastructure ✅ (декабрь 2026)
+**Stage 1**: Substrate Node ⏳ (январь-февраль 2027)
+**Stage 2**: Multi-Chain ⏳ (март-апрель 2027)
+**Stage 3**: Ecosystem ⏳ (май-июнь 2027)
 
-## Что в разработке (Stage 1)
+## Команда
 
-- `qxv-core` — Substrate-нода (BABE+GRANDPA, 8 паллет) — **требует dev-box (16 GB RAM)**
-- `qxv-zkvm` — RISC Zero-схемы (6 схем)
-- `qxv-explorer` Stage 2 — реальный RPC (нужен запущенный qxv-core)
-- Mainnet — deploy, audit, bug bounty
+- **Разработчик**: get-crypto (1 человек + ИИ-ассистент)
+- **Организация**: QXVault (GitHub)
+- **Репозиториев**: 19
 
-## Честный статус блокчейна
+## Лицензия
 
-**Крипто-ядро сильное:** ML-DSA-65 + Ed25519 гибрид, Argon2id + XChaCha20, формальная верификация (3 инварианта Z3 доказаны).
+Apache-2.0 (с декабря 2026)
 
-**Сети пока нет:** Substrate-нода не собрана, консенсус не запущен, валидаторов нет. Это Stage 1 — требует облачного dev-box (Hetzner cpx41: 4 vCPU, 16 GB RAM, ~€25/мес) или GitHub Codespaces (бесплатно, 30 ч/мес).
+## Ссылки
 
-**План Stage 1 (2-3 месяца):**
-1. Собрать Substrate-ноду в облаке
-2. Написать pallet `pqc-verify` (интеграция qxv-pqc в Substrate)
-3. Написать pallet `qrng-consensus` (NTRU-VRF + commit-reveal)
-4. Запустить 3-5 валидаторов (тестнет)
-5. Публичный тестнет с faucet + explorer + кошелёк подключается к RPC
-6. Внешний аудит (Trail of Bits / Certik)
-7. Bug bounty (30 дней)
-8. Mainnet после стабилизации
-
-## Где смотреть
-
-- [STATUS.md](STATUS.md) — полный снимок + ключевые решения + как продолжить
-- [CONFIGURATION.md](CONFIGURATION.md) — env-переменные, mainnet-адреса, инфраструктура
-- [docs/01-manifest.md](docs/01-manifest.md) — манифест и философия
-- [docs/07-invariants.md](docs/07-invariants.md) — I1–I8
-- [docs/08-assumptions.md](docs/08-assumptions.md) — A1–A5
-- [docs/30-roadmap.md](docs/30-roadmap.md) — дорожная карта
-
-## Контакты
-
-GitHub: https://github.com/QXVault  
-Организация: QXVault · owner: `get-crypto`
+- GitHub: https://github.com/QXVault
+- Документация: https://github.com/QXVault/qxv-docs
+- STATUS: https://github.com/QXVault/qxv-docs/blob/main/STATUS.md
