@@ -8,7 +8,7 @@
 
 | Модуль | Что | Тесты | CI |
 |--------|-----|-------|-----|
-| `qxv-contracts` | 9 контрактов (QC20, QC721, wQXV, Clin, NameRegistry, Commitments, PolicyRegistry, P2PEscrow, OfframpEscrow) + DeployScript + AttackSim | **225** | Foundry |
+| `qxv-contracts` | 9 контрактов + DeployScript + AttackSim + **Fuzz (11 property-based × 256 runs)** | **236** | Foundry |
 | `qxv-sdk` | TypeScript SDK: QxvClient, crypto, biometric, fiat (NFC/onramp/offramp) | **14** | 🟢 |
 | `qxv-policy-service` | Ed25519 3/5 quorum + dedup (I4) | **7** | 🟢 |
 | `qxv-fiat-gateway` | NFC webhook, onramp, offramp | **14** | 🟢 |
@@ -54,4 +54,5 @@
 
 - GitHub: https://github.com/QXVault
 - Организация: QXVault · owner: `get-crypto`
+
 

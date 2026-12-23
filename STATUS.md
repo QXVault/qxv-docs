@@ -2,10 +2,11 @@
 
 ## ✅ Done (Stage 0–1)
 
-### Contracts (qxv-contracts) — 225 tests
+### Contracts (qxv-contracts) — 236 tests (225 unit + 11 fuzz × 256 runs)
 - [x] QC20, QC721, wQXV, Clin, NameRegistry, Commitments, PolicyRegistry, P2PEscrow, OfframpEscrow
 - [x] DeployScript (deployCode, full wiring)
 - [x] AttackSim (22 attack simulations)
+- [x] Fuzz.t.sol (11 property-based tests × 256 runs = ~2800 fuzz runs; found QC721 receive() footgun)
 - [x] Security: .gitignore, pre-commit hook (blocks secrets)
 - [x] README + CI (Foundry)
 
@@ -98,6 +99,7 @@
 - Formal: 3 unsat (I4, I7, I8)
 - Total: ~345 tests + 3 formal proofs
 - CI: 19 repos
+
 
 
 
