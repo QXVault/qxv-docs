@@ -41,14 +41,17 @@
 - [x] CONFIGURATION.md (mainnet addresses, env vars per service, key hygiene, card handling)
 - [x] README с навигацией, overview.md
 - [x] PROJECT_SUMMARY.md — единый обзор (что работает, тесты, столпы, что дальше)
-- [x] .github/profile/README.md — обновлённая визитка организации (Stage 0 stats, 5 столпов, навигация)
+- [x] .github/profile/README.md — обновлённая визитка организации (Stage 0 stats, 5 столпов, навигация, честный статус)
+- [x] SECURITY.md — политика раскрытия (внешний аудит НЕ проводился, 90 дней, bug bounty не финансируется)
+- [x] THREAT_MODEL.md — in/out of scope, ИИ-агенты (пробел!), Stage 0 ограничения
+- [x] assumptions.md — A1 усилен: NTRU-VRF = наша конструкция, не NIST, аудит не проводился
 
 ## ⏳ Next
 
-- [ ] qxv-wallet (Tauri/Flutter) — NEXT (needs PC) OR qxv-explorer Stage 2 (RPC)
+- [ ] qxv-wallet (Tauri/Flutter) — в разработке
 - [x] qxv-explorer Stage 0 complete — all pages (/, /blocks, /formal, /tx/[hash], /name/[name], /nft/[id]) mock; Stage 2 remaining: RPC, /blocks/[number], Vitest
-- [ ] qxv-wallet (Tauri/Flutter) — needs PC
-- [ ] qxv-core + qxv-zkvm (Rust/Substrate/RISC Zero) — needs PC
+- [ ] qxv-wallet (Tauri/Flutter) — в разработке
+- [ ] qxv-core + qxv-zkvm (Rust/Substrate/RISC Zero) — в разработке
 - [x] qxv-infra Stage 0 — Terraform Hetzner (15 nodes, firewall) + Helm charts for all 9 services (node + 8 stateless), CI (terraform validate + helm lint)
 - [ ] Mainnet: deploy, addresses, audit, bug bounty
 
@@ -95,6 +98,7 @@
 - Formal: 3 unsat (I4, I7, I8)
 - Total: ~345 tests + 3 formal proofs
 - CI: 19 repos
+
 
 
 
