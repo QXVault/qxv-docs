@@ -9,7 +9,7 @@
 Слоган: «Доказано математикой. Защищено физикой. Проверено формально».
 GitHub org: `QXVault` · owner: `get-crypto` · 19 репозиториев.
 
-## 2. Дерево проекта (C:\Users\КОЛЮНЯ\QXVault\)
+## 2. Дерево проекта (C:\Users\<user>\QXVault\)
 
 ~~~
 QXVault/
@@ -73,7 +73,7 @@ policy-service (Ed25519 3/5 + dedup), fiat-gateway (NFC/onramp/offramp), chat (m
 - **QC20.escrowTransfer** — только для whitelisted (escrow/bridge), без PQC sig.
 - **Partner networks**: MoonPay, Transak, Ramp, Wirex, Solaris, Marqeta, Railsr, Sumsub, Chainalysis, Chainlink/Pyth.
 - **RU**: ФЗ-282 (01.09.2026), не обслуживаем резидентов РФ в фиате до лицензии ЦБ; РФ — отдельный трек.
-- **Global git user** — `kikini-bot` (НЕ ТРОГАТЬ). Локально в каждом QXV-репо: `get-crypto` / `diller31rus@gmail.com`.
+- **Global git user** — `kikini-bot` (НЕ ТРОГАТЬ). Локально в каждом QXV-репо: `get-crypto` / `240684834+get-crypto@users.noreply.github.com`.
 - **Pre-commit hook** в qxv-contracts — блокирует PRIVATE KEY/mnemonic/seed phrase (README переформулировали: `private-key markers`, `seed-word`).
 - **npm**: `registry.npmmirror.com` (быстро в РФ, НО не поддерживает audit API) → для audit `registry.npmjs.org`.
 - **Next.js 16.5.3** + overrides `postcss 8.5.28`, `sharp 0.35.5` — 0 vulns. Next 15.1.0 уязвим (CVE-2025-66478).
@@ -162,7 +162,7 @@ policy-service (Ed25519 3/5 + dedup), fiat-gateway (NFC/onramp/offramp), chat (m
 
 ## 8. Контакты и доступы
 - GitHub org: https://github.com/QXVault (19 репо)
-- Владелец: `get-crypto` (email `diller31rus@gmail.com`)
-- Локальный путь: `C:\Users\КОЛЮНЯ\QXVault\` (19 папок + `_scripts` если есть)
+- Владелец: `get-crypto` (email `240684834+get-crypto@users.noreply.github.com`)
+- Локальный путь: `C:\Users\<user>\QXVault\` (19 папок + `_scripts` если есть)
 - Global git user `kikini-bot` — НЕ трогать (для других проектов)
 

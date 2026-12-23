@@ -32,7 +32,7 @@
 
 ### Formal — CI 🟢
 - [x] assumptions.md (A1–A5)
-- [x] TLA+: I1, I5, I6 (models)
+- [x] TLA+: I1 (bounded OK — Apalache 0.62.4, length=3, NoError); I5, I6 (models written, run pending)
 - [x] Coq: I2 (skeleton)
 - [x] Z3: I4, I7, I8 — proven (unsat)
 
@@ -68,7 +68,7 @@
 - CEI pattern in QC721.transfer — reentrancy safe.
 - Partner networks: MoonPay, Transak, Ramp, Wirex, Solaris, Marqeta, Railsr, Sumsub, Chainalysis, Chainlink/Pyth.
 - RU: ФЗ-282, не обслуживаем резидентов до лицензии ЦБ; РФ — отдельный трек.
-- Global git user — kikini-bot (не трогать). QXV repos local — get-crypto / diller31rus@gmail.com.
+- Global git user — kikini-bot (не трогать). QXV repos local — get-crypto / 240684834+get-crypto@users.noreply.github.com.
 - Pre-commit hook in qxv-contracts — blocks PRIVATE KEY/mnemonic/seed phrase.
 - npm: registry.npmmirror.com (fast in RU, no audit API). Official for audit: registry.npmjs.org.
 - Explorer: next 16.5.3, overrides postcss 8.5.28, sharp 0.35.5 — 0 vulns.
@@ -94,11 +94,12 @@
 - npm run build → commit → push
 
 ## 📊 Snapshot
-- Contracts: 225 tests
+- Contracts: 236 tests (225 unit + 11 fuzz × 256 runs)
 - Services (7 Rust + 1 Python + 1 TS): 7+14+13+18+17+21+16 = 106 service tests + 14 SDK
-- Formal: 3 unsat (I4, I7, I8)
-- Total: ~345 tests + 3 formal proofs
+- Formal: I4/I7/I8 proven (Z3, unsat); I1 bounded OK (Apalache length=3)
+- Total: ~370 tests; formal — I4/I7/I8 proven (Z3) + I1 bounded (Apalache)
 - CI: 19 repos
+
 
 
 
